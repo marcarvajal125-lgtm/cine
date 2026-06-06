@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Cine Digital</title>
+
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<h1>🎬 Mi Cine Digital</h1>
+
+<!-- ESTADÍSTICAS -->
+
+<div class="estadisticas">
+
+    <div class="tarjeta-est">
+        <h3>Total</h3>
+        <span id="total">0</span>
+    </div>
+
+    <div class="tarjeta-est">
+        <h3>Por Ver</h3>
+        <span id="pendientes">0</span>
+    </div>
+
+    <div class="tarjeta-est">
+        <h3>Viendo</h3>
+        <span id="proceso">0</span>
+    </div>
+
+    <div class="tarjeta-est">
+        <h3>Vistas</h3>
+        <span id="terminados">0</span>
+    </div>
+
+</div>
+
+<!-- BUSCADOR Y BOTÓN PERSONAJES -->
+
+<div class="herramientas">
+
+    <div class="buscador">
+
+        <span class="lupa">🔍</span>
+
+        <input
+            type="text"
+            id="buscarpelicula"
+            placeholder="Buscar película..."
+        >
+
+    </div>
+
+    <a href="personajes/index.html" class="btn-personajes">
+        👥 Ver Personajes
+    </a>
+
+</div>
+
+<!-- CATÁLOGO -->
+
+<div class="catalogo-cine">
+
+    <!-- DESCENDIENTES 1 -->
+
+    <div class="libro">
+
+        <a href="descentientes1.html">
+            <img src="imagenes/descendientres/1. descendientes.webp"
+                 alt="Descendientes 1">
+        </a>
+
+        <div class="nombre">
+            Descendientes 1
+        </div>
+
+        <div class="estado">
+
+            <label>
+                <input type="checkbox" class="proceso">
+                Viendo
+            </label>
+
+            <label>
+                <input type="checkbox" class="terminado">
+                Vista
+            </label>
+
+        </div>
+
+    </div>
+
+    <!-- DESCENDIENTES 2 -->
+
+    <div class="libro">
+
+        <a href="descendientes2.html">
+            <img src="imagenes/descendientres/2. des.webp"
+                 alt="Descendientes 2">
+        </a>
+
+        <div class="nombre">
+            Descendientes 2
+        </div>
+
+        <div class="estado">
+
+            <label>
+                <input type="checkbox" class="proceso">
+                Viendo
+            </label>
+
+            <label>
+                <input type="checkbox" class="terminado">
+                Vista
+            </label>
+
+        </div>
+
+    </div>
+
+    <!-- DESCENDIENTES 3 -->
+
+    <div class="libro">
+
+        <a href="descendientes3.html">
+            <img src="imagenes/descendientres/3. descen.webp"
+                 alt="Descendientes 3">
+        </a>
+
+        <div class="nombre">
+            Descendientes 3
+        </div>
+
+        <div class="estado">
+
+            <label>
+                <input type="checkbox" class="proceso">
+                Viendo
+            </label>
+
+            <label>
+                <input type="checkbox" class="terminado">
+                Vista
+            </label>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function actualizarContadores() {
+
+    const peliculas = document.querySelectorAll(".libro");
+
+    let total = peliculas.length;
+    let proceso = 0;
+    let terminados = 0;
+    let pendientes = 0;
+
+    peliculas.forEach((pelicula, index) => {
+
+        const checkProceso = pelicula.querySelector(".proceso");
+        const checkTerminado = pelicula.querySelector(".terminado");
+
+        localStorage.setItem(
+            "proceso_" + index,
+            checkProceso.checked
+        );
+
+        localStorage.setItem(
+            "terminado_" + index,
+            checkTerminado.checked
+        );
+
+        if (checkTerminado.checked) {
+
+            terminados++;
+
+        } else if (checkProceso.checked) {
+
+            proceso++;
+
+        } else {
+
+            pendientes++;
+
+        }
+
+    });
+
+    document.getElementById("total").textContent = total;
+    document.getElementById("proceso").textContent = proceso;
+    document.getElementById("terminados").textContent = terminados;
+    document.getElementById("pendientes").textContent = pendientes;
+}
+
+document.querySelectorAll(".libro").forEach((pelicula, index) => {
+
+    const checkProceso = pelicula.querySelector(".proceso");
+    const checkTerminado = pelicula.querySelector(".terminado");
+
+    checkProceso.checked =
+        localStorage.getItem("proceso_" + index) === "true";
+
+    checkTerminado.checked =
+        localStorage.getItem("terminado_" + index) === "true";
+
+    checkProceso.addEventListener("change", function() {
+
+        if(this.checked){
+            checkTerminado.checked = false;
+        }
+
+        actualizarContadores();
+
+    });
+
+    checkTerminado.addEventListener("change", function() {
+
+        if(this.checked){
+            checkProceso.checked = false;
+        }
+
+        actualizarContadores();
+
+    });
+
+});
+
+document.getElementById("buscarpelicula")
+.addEventListener("keyup", function() {
+
+    let filtro = this.value.toLowerCase();
+
+    document.querySelectorAll(".libro")
+    .forEach(pelicula => {
+
+        let titulo =
+        pelicula.querySelector(".nombre")
+        .textContent
+        .toLowerCase();
+
+        if(titulo.includes(filtro)){
+
+            pelicula.style.display = "block";
+
+        }else{
+
+            pelicula.style.display = "none";
+
+        }
+
+    });
+
+});
+
+actualizarContadores();
+
+</script>
+
+</body>
+</html>

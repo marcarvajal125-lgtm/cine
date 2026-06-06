@@ -1,0 +1,472 @@
+
+/* ==========================================
+   PELICULA.CSS
+   ESTILO FUTURISTA CRISTAL NEÓN
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --azul:#00ffff;
+    --azul2:#00bfff;
+
+    --verde:#00ff99;
+    --verde2:#00ffcc;
+
+    --texto:#ffffff;
+
+    --cristal:rgba(255,255,255,.05);
+    --borde:rgba(255,255,255,.12);
+
+}
+
+body{
+
+    min-height:100vh;
+
+    padding:40px;
+
+    font-family:'Orbitron',sans-serif;
+
+    color:var(--texto);
+
+    background:
+    radial-gradient(circle at top left,
+    rgba(0,255,255,.15),
+    transparent 30%),
+
+    radial-gradient(circle at top right,
+    rgba(0,255,128,.12),
+    transparent 30%),
+
+    radial-gradient(circle at bottom center,
+    rgba(0,120,255,.12),
+    transparent 40%),
+
+    linear-gradient(
+    135deg,
+    #01040a 0%,
+    #030915 50%,
+    #010308 100%);
+}
+
+/* ==========================================
+   EFECTOS DE LUZ
+========================================== */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    width:700px;
+    height:700px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle,
+    rgba(0,255,255,.12),
+    transparent 70%);
+
+    top:-300px;
+    left:-300px;
+
+    filter:blur(80px);
+
+    pointer-events:none;
+}
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    width:600px;
+    height:600px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle,
+    rgba(0,255,128,.12),
+    transparent 70%);
+
+    bottom:-250px;
+    right:-250px;
+
+    filter:blur(80px);
+
+    pointer-events:none;
+}
+
+/* ==========================================
+   BOTON VOLVER
+========================================== */
+
+.volver{
+
+    display:inline-block;
+
+    text-decoration:none;
+
+    color:var(--azul);
+
+    margin-bottom:30px;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+    transition:.3s;
+
+    text-shadow:
+    0 0 10px var(--azul),
+    0 0 20px var(--azul);
+}
+
+.volver:hover{
+
+    transform:translateX(-5px);
+
+    color:white;
+}
+
+/* ==========================================
+   CONTENEDOR PRINCIPAL
+========================================== */
+
+.contenedor{
+
+    max-width:1300px;
+
+    margin:auto;
+
+    background:
+    linear-gradient(
+    135deg,
+    rgba(255,255,255,.08),
+    rgba(255,255,255,.03));
+
+    backdrop-filter:blur(30px);
+    -webkit-backdrop-filter:blur(30px);
+
+    border-radius:35px;
+
+    border:1px solid rgba(255,255,255,.12);
+
+    padding:35px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.15),
+    0 0 40px rgba(0,255,255,.08);
+}
+
+.contenedor::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:2px;
+
+    background:
+    linear-gradient(
+    90deg,
+    transparent,
+    var(--azul),
+    transparent);
+}
+
+/* ==========================================
+   CABECERA
+========================================== */
+
+.cabecera{
+
+    display:flex;
+
+    gap:40px;
+
+    align-items:flex-start;
+
+    flex-wrap:wrap;
+}
+
+/* ==========================================
+   PORTADA
+========================================== */
+
+.portada{
+
+    flex-shrink:0;
+}
+
+.portada img{
+
+    width:330px;
+
+    border-radius:28px;
+
+    border:1px solid rgba(255,255,255,.15);
+
+    transition:.5s;
+
+    box-shadow:
+    0 0 30px rgba(0,255,255,.3);
+}
+
+.portada img:hover{
+
+    transform:scale(1.03);
+
+    box-shadow:
+    0 0 40px var(--azul),
+    0 0 80px rgba(0,255,255,.3);
+}
+
+/* ==========================================
+   INFORMACION
+========================================== */
+
+.info{
+
+    flex:1;
+}
+
+.info h1{
+
+    font-size:3rem;
+
+    margin-bottom:25px;
+
+    color:white;
+
+    text-transform:uppercase;
+
+    text-shadow:
+    0 0 15px var(--azul),
+    0 0 30px var(--azul),
+    0 0 50px var(--azul);
+}
+
+.sinopsis{
+
+    line-height:2;
+
+    font-size:1.05rem;
+
+    color:#e6ffff;
+
+    text-align:justify;
+}
+
+/* ==========================================
+   DATOS TECNICOS
+========================================== */
+
+.datos{
+
+    margin-top:45px;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+}
+
+.dato{
+
+    background:
+    rgba(255,255,255,.04);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:22px;
+
+    padding:22px;
+
+    transition:.4s;
+
+    box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.1);
+}
+
+.dato:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+    0 0 25px rgba(0,255,255,.25);
+}
+
+.titulo{
+
+    display:block;
+
+    margin-bottom:10px;
+
+    color:var(--verde);
+
+    font-size:.9rem;
+
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+
+    text-shadow:
+    0 0 10px var(--verde);
+}
+
+/* ==========================================
+   BOTON VER PELICULA
+========================================== */
+
+.acciones{
+
+    margin-top:50px;
+
+    text-align:center;
+}
+
+.ver-pelicula{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-size:1.1rem;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    padding:18px 50px;
+
+    border-radius:60px;
+
+    background:
+    linear-gradient(
+    90deg,
+    var(--azul),
+    var(--verde));
+
+    box-shadow:
+    0 0 20px var(--azul),
+    0 0 50px rgba(0,255,255,.4);
+
+    transition:.4s;
+}
+
+.ver-pelicula:hover{
+
+    transform:translateY(-4px) scale(1.05);
+
+    box-shadow:
+    0 0 30px var(--azul),
+    0 0 60px var(--azul),
+    0 0 100px rgba(0,255,255,.4);
+}
+
+.ver-pelicula:active{
+
+    transform:scale(.98);
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+
+    background:#050b12;
+}
+
+::-webkit-scrollbar-thumb{
+
+    border-radius:20px;
+
+    background:
+    linear-gradient(
+    var(--azul),
+    var(--verde));
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:950px){
+
+    body{
+        padding:20px;
+    }
+
+    .cabecera{
+        flex-direction:column;
+    }
+
+    .portada img{
+        width:100%;
+        max-width:400px;
+    }
+
+    .info h1{
+        font-size:2.2rem;
+    }
+
+    .sinopsis{
+        font-size:1rem;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .contenedor{
+        padding:20px;
+    }
+
+    .info h1{
+        font-size:1.8rem;
+    }
+
+    .ver-pelicula{
+        width:100%;
+    }
+
+}
